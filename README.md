@@ -1,107 +1,106 @@
-# 📍 Timeline Crack
+# Timeline Crack
 
-> **A user-friendly, high-performance web application to watch and replay your visited timeline with interactive maps, playback animation, time scrubbing, and travel analytics.**
+[![Live demo](https://img.shields.io/badge/demo-live-84cc16?style=flat-square)](https://timeline-theta-three.vercel.app)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-Built for [aroshwijesinghe/timeline_crack](https://github.com/aroshwijesinghe/timeline_crack).
+**A privacy-first browser app that turns a Google Maps `Timeline.json` export into an interactive map of where you went.**
 
----
+Drop in your Timeline export. The app parses visits, travel legs, and raw GPS points in the browser, then draws them on a Leaflet map with day navigation and travel stats. The file itself is never uploaded.
 
-## ✨ Features
+**Live demo:** [timeline-theta-three.vercel.app](https://timeline-theta-three.vercel.app)
 
-- 🗺️ **Interactive Multi-Layer Map**
-  - Instant map rendering powered by Leaflet (no Google Maps API key required).
-  - Switch between **Dark Matter**, **Voyager (Streets)**, **Satellite Imagery**, and **Standard OSM**.
-  - Visited places numbered sequentially with arrival/departure times, stay durations, and direct links to Google Maps.
-  - Travel routes color-coded by transport mode (Driving: Blue, Walking: Green, Cycling: Cyan, Motorcycle: Amber, Bus: Purple).
-  - Toggleable **Raw GPS Breadcrumbs** (visualize thousands of phone location pings).
+## What it does
 
-- ⏱️ **Watch Timeline Mode (Animated Playback Engine)**
-  - Replay your day's journey across time with a smooth moving marker and HUD.
-  - Play / Pause / Reset controls + keyboard shortcut (<kbd>Space</kbd> to toggle playback).
-  - Variable playback speeds: `1x`, `5x`, `15x`, `30x`, `60x`, `120x`.
-  - Interactive timeline scrubber slider with real-time timestamp readout.
-  - Auto-follow camera toggle keeping the moving marker centered.
+Google Maps can export Timeline as JSON. Timeline Crack reads that file locally and lets you browse one day, a date range, a month, or the full history. Stops are numbered on the map, routes show direction, and an analytics panel breaks distance down by transport mode. A built-in sample trip (Colombo → Kandy → Peradeniya) is included so the map works before you export your own data.
 
-- 📅 **Day-by-Day Navigation & Chronological Feed**
-  - Dropdown selector and `<` / `>` day buttons.
-  - Chronological card feed of every stop and travel segment for the day.
-  - Filter by **All**, **Stops Only**, or **Travel Only**.
-  - Click any card to fly the camera directly to that location on the map.
+## Features
 
-- 📊 **Travel Analytics & Stats Dashboard**
-  - Total days tracked, total distance covered (km), places visited, and raw GPS signal count.
-  - Breakdown by transport mode with distance and time percentages.
+- **Interactive map, no Google Maps API key.** Basemaps are Dark and Streets (Esri), Satellite (Esri World Imagery), and OpenStreetMap.
+- **Numbered stops** with arrival, departure, dwell time, and a link that opens the point in Google Maps. The first stop is marked as departure and the last as destination.
+- **Routes with direction arrows.** Shuffle path colors, and when a trip doubles back the map separates outbound and return corridors.
+- **Raw GPS breadcrumbs.** Toggle `rawSignals` on the map; each point shows time and speed.
+- **Calendar navigation.** Previous and next day, or pick a single day, a range, the visible month, or every recorded date. On load, the busiest day is selected from distance, trip count, and stops.
+- **Travel analytics** for the selected window or the full history: distance (km and miles), stops, active days, GPS fix count, and a per-mode breakdown (driving, walking, cycling, motorcycle, bus, train, and other labels in the export) with distance, duration, and share of the path.
+- **Client-side privacy.** The file is read with `FileReader` and parsed in memory. `Timeline.json` is gitignored. Map tiles still load from Esri and OpenStreetMap; the timeline file is not sent to a server.
+- **Two export shapes.** Current Google Maps JSON (`semanticSegments`, `rawSignals`, including `latLng` strings with degree symbols) and older Takeout `timelineObjects` (`placeVisit`, `activitySegment`). Coordinates are accepted as degree strings, `lat`/`lng`, `latitude`/`longitude`, or E7 integers.
 
-- 🔒 **100% Client-Side Privacy**
-  - All file reading, JSON parsing, and visualization runs strictly in your local browser memory.
-  - Your personal location history is **never** uploaded or transmitted to any server.
+## Getting started
 
-- 📥 **Universal JSON Support**
-  - Supports modern Google Maps mobile export format (`semanticSegments`, `rawSignals`, `latLng` with degree symbols).
-  - Supports legacy Google Takeout formats (`timelineObjects`, `placeVisit`, `activitySegment`, `locations`).
-  - Includes a built-in interactive demo tour of Sri Lanka (Colombo → Kandy → Peradeniya) for instant preview.
-
-- 📤 **Export Capabilities**
-  - Export any selected day directly into **GeoJSON** format for use in GIS tools, QGIS, or Google Earth.
-
----
-
-## 🚀 Quick Start
-
-### 1. Clone & Install Dependencies
+Requires [Node.js](https://nodejs.org/) and npm.
 
 ```bash
 git clone https://github.com/aroshwijesinghe/timeline_crack.git
 cd timeline_crack
 npm install
-```
-
-### 2. Run Development Server
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:5173](http://localhost:5173). Use **Try Demo Timeline** on the start screen, or drop in your own `Timeline.json`.
 
-### 3. Build for Production
+Production build (typecheck, then static output in `dist/`):
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The output in the `dist/` directory is static HTML/JS/CSS ready to deploy to GitHub Pages, Vercel, Netlify, or Cloudflare Pages.
+The live demo is deployed on Vercel. `vercel.json` rewrites every route to `index.html`.
 
----
+## Export your Timeline.json
 
-## 📱 How to Get Your Google Maps `Timeline.json` File
+### Android
 
-### Option 1: If you have an Android Phone
-1. Pull down your phone's notification shade and tap the **Settings** (gear icon).
-2. Scroll down and select **Location**, then tap **Location Services**.
-3. Select **Timeline** (you may need to select your specific Google account if you have more than one).
-4. Under the Timeline settings page, look for and tap **Export Timeline data**.
-5. Tap **Continue**, and the phone will generate and download a file named `Timeline.json` to your local storage or files app.
+1. Open **Settings**.
+2. Go to **Location** → **Location Services**.
+3. Open **Timeline** and pick the Google account if asked.
+4. Tap **Export Timeline data**.
+5. Tap **Continue**. The phone saves `Timeline.json`.
 
-### Option 2: If you have an iPhone (iOS)
-1. Open the **Google Maps** app on your iPhone.
-2. Tap your **Profile icon** in the upper right corner and select **Settings**.
-3. Scroll down and select **Personal content**.
-4. Look for the option labeled **Export Timeline data** and tap it to generate and save your local `Timeline.json` data package.
+### iPhone
 
----
+1. Open the **Google Maps** app.
+2. Tap your profile icon → **Settings**.
+3. Open **Personal content**.
+4. Tap **Export Timeline data** and save `Timeline.json`.
 
-## 🛠️ Tech Stack
+The same steps are shown on the upload screen.
 
-- **Framework**: [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Bundler**: [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + Glassmorphism aesthetic
-- **Map & Routing**: [Leaflet](https://leafletjs.com/) + OpenStreetMap / Esri ArcGIS tiles (100% free, no API key required)
-- **Icons**: [Lucide React](https://lucide.dev/)
+## Project structure
 
----
+```text
+src/
+  App.tsx                              Upload screen, day selection, modals
+  components/Map/TimelineMap.tsx       Leaflet map, routes, markers, GPS layer
+  components/Calendar/CalendarModal.tsx
+  components/Stats/StatsModal.tsx
+  utils/timelineParser.ts              semanticSegments, rawSignals, timelineObjects
+  utils/geoUtils.ts                    Coordinates, haversine, directions, stats
+  demo/sampleTimeline.ts               Colombo–Kandy–Peradeniya sample
+  types/timeline.ts
+index.html
+vite.config.ts                         Dev server on port 5173
+vercel.json
+```
 
-## 📄 License
+## Tech stack
 
-MIT License. Free and open source for personal and commercial use.
+| | |
+| --- | --- |
+| UI | React 18, TypeScript |
+| Build | Vite 6 |
+| Style | Tailwind CSS, Nunito and Outfit |
+| Map | Leaflet 1.9, Esri and OpenStreetMap tiles |
+| Icons | Lucide React |
+
+## Author
+
+[Arosh Wijesinghe](https://github.com/aroshwijesinghe) — AI undergraduate at the University of Moratuwa, Sri Lanka.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Arosh Wijesinghe.
